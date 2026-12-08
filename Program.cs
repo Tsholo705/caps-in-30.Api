@@ -20,7 +20,16 @@ Console.WriteLine(
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString(connectionName),
-        sqlOptions => sqlOptions.EnableRetryOnFailure()
+        sqlOptions => 
+
+        {sqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 10,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: new[] {40613} //catch Azure SQL auto-pause wake-up
+        );
+        sqlOptions.CommandTimeout(60); // Prevent individual queries from timing out early
+
+        }
     ));
 
 // Registers JWT Authentication Services and Schemes
@@ -98,5 +107,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/api/warmup", async (ApplicationDbContext db) =>
+{
+    // Warm up the database connection
+    await db.Database.CanConnectAsync();
+    return Results.Ok(new {status = "Awake"});
+}
+);
 
 app.Run();
