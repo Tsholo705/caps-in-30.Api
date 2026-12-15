@@ -56,7 +56,7 @@ The database includes entities for:
 - **Backend API Documentation:** https://capsin30-webapi-brgtara8cpbretbs.southafricanorth-01.azurewebsites.net/swagger
 - **Demo Login:**
       • Username: learner
-      • Password: learner1234
+      • Password: learner12345
 
 The backend is hosted on Microsoft Azure App Service, with the database hosted on Azure SQL Database.
 **Important Note:**: This project is hosted on Azure's serverless tier, which automatically pauses the SQL database after periods of inactivity to optimize cloud costs. Before logging in, please click the Ping Warmup Endpoint link above.
